@@ -1,0 +1,273 @@
+/* Reset e base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  background-color: #f9f9f9;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Botão de voltar ao topo */
+.btn-topo {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  background-color: #0066cc;
+  color: #fff;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  transition: background-color 0.3s ease;
+}
+
+.btn-topo:hover {
+  background-color: #004a99;
+}
+
+/* Header e nav */
+.header {
+  background-image: url('../img/BackgroundHeader/cristo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: white;
+  padding-bottom: 40px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.nav-logo img {
+  height: 80px;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.ativo {
+  background-color: #004a99;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Banner */
+.banner {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.banner h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.banner p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Destinos / cards */
+.destinos h2 {
+  margin-top: 60px;
+  font-size: 2rem;
+  color: #005ea2;
+  margin-bottom: 10px;
+}
+
+.intro-destinos {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.pontos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.ponto {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.ponto:hover {
+  transform: translateY(-5px);
+}
+
+.ponto img {
+  height: 160px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.ponto-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 15px 20px;
+}
+
+.ponto h3 {
+  margin-bottom: 10px;
+  color: #005ea2;
+  font-weight: 700;
+}
+
+.ponto p {
+  margin-bottom: 15px;
+  color: #444;
+  flex-grow: 1;
+}
+
+/* Botões */
+.btn-info {
+  display: inline-block;
+  background-color: #ff6f61;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.btn-info:hover {
+  background-color: #e65b4d;
+}
+
+/* Footer */
+.footer {
+  background-color: #003c66;
+  color: white;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.social a {
+  color: white;
+  font-size: 1.4rem;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.social a:hover {
+  color: #ff6f61;
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+  .pontos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pontos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background-color: #005ea2;
+    flex-direction: column;
+    width: 220px;
+    padding: 20px 0;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -4px 6px 15px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+  }
+
+  .nav-menu.mostrar {
+    transform: translateX(0);
+  }
+
+  .nav-menu li a {
+    display: block;
+    padding: 15px 20px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .pontos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .banner h1 {
+    font-size: 2rem;
+  }
+  
+  .banner p {
+    font-size: 1.1rem;
+  }
+}
